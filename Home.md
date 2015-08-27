@@ -38,8 +38,10 @@ SampleMatrix-gl.m2 should now appear in the data folder.
 3. Open MUTPARAMS.sh
 4. Set MUTATIONMATRIXPATH to the path to /path/to/mutex/data/ACC_broad-som.m2
 5. Set OUTPUTPREFIX to /path/to/mutex/output/ACC_broad-som
-6. Run ./run_mutex.sh
-7. Output should be written in /path/to/mutex/output.
+6. Set MINPERCENTILE to 10.
+6. Run:
+    ./run_mutex.sh
+7. Output of Mutually Exclusive Pairs, Cooccurring Pairs, and mixed Triplets of various types should be written in /path/to/mutex/output.
 
 ### Optional:
 * Set PATIENTFILE to /path/to/mutex/data/patientlist.plst
@@ -51,23 +53,23 @@ SampleMatrix-gl.m2 should now appear in the data folder.
 
 ## Combine output pairs and triplets from different files. 
 This will take the p-values for each pair from each of the files and list them out. It will also annotate which pairs are unique to each file.
-1. export FILE1=$MUTEXFOLDER/output/comet-run-Mpairs.tsv
-2. export FILE2=$MUTEXFOLDER/output/mutex-run-Mpairs.tsv
-3. export COMBINEDFILE=$MUTEXFOLDER/output/mutex-comet-combined-Mpairs.tsv
-export GENECOLUMNNAMES="Gene0 Gene1"
+    export FILE1=$MUTEXFOLDER/output/comet-run-Mpairs.tsv
+    export FILE2=$MUTEXFOLDER/output/mutex-run-Mpairs.tsv
+    export COMBINEDFILE=$MUTEXFOLDER/output/mutex-comet-combined-Mpairs.tsv
+    export GENECOLUMNNAMES="Gene0 Gene1"
 Each pair has a Gene0 and a Gene1. If integrating triplets, use GENECOLUMNNAMES="Gene0 Gene1 Gene2"
-export FILENICKNAMES="comet mutex"
+    export FILENICKNAMES="comet mutex"
 These are optional shorter nicknames to use to annotate which p-values are from which file.
-3. cd $MUTEXFOLDER/postprocessing
-4. python edgeannotator.py -i $FILE1 $FILE2 -o $COMBINEDFILE -gcn $GENECOLUMNNAMES -n $FILENICKNAMES
-5. The combined file and unique pairs to each file should be written to the output directory.
+    cd $MUTEXFOLDER/postprocessing
+    python edgeannotator.py -i $FILE1 $FILE2 -o $COMBINEDFILE -gcn $GENECOLUMNNAMES -n $FILENICKNAMES
+The combined file and unique pairs to each file should be written to the output directory.
 
 ## Filter pairs by a certain column
-1. export FILE=$MUTEXFOLDER/output/mutex-run-Mpairs.tsv
-2. export PVALUETHRESH=0.01
-3. export COLUMN=Probability
-export GENECOLUMNNAMES="Gene0 Gene1"
-export LIMITEDFILE=$MUTEXFOLDER/output/mutex-run-Mpairs-limited.tsv
-4. cd $MUTEXFOLDER/postprocessing
-5. python limitedges.py -i $FILE -t $PVALUETHRESH -gcn $GENECOLUMNNAMES -o $LIMITEDFILE
-6. mutex-run-Mpairs-limited.tsv should now contain only pairs with a probability less than 0.01.
+    export FILE=$MUTEXFOLDER/output/comet-run-Mpairs.tsv
+    export PVALUETHRESH=0.01
+    export COLUMN=Probability
+    export GENECOLUMNNAMES="Gene0 Gene1"
+    export LIMITEDFILE=$MUTEXFOLDER/output/comet-run-Mpairs-limited.tsv
+    cd $MUTEXFOLDER/postprocessing
+    python limitedges.py -i $FILE -t $PVALUETHRESH -gcn $GENECOLUMNNAMES -o $LIMITEDFILE
+comet-run-Mpairs-limited.tsv should now contain only pairs with a probability less than 0.01.
