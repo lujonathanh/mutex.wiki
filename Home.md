@@ -8,7 +8,7 @@ Welcome to the mutex wiki!
 4. Set MUTATIONMATRIXPATH to the path to /path/to/mutex/data/ACC_broad-som.m2
 5. Set OUTPUTPREFIX to /path/to/mutex/output/ACC_broad-som
 
-(Optional)
+### Optional:
 * Set PATIENTFILE to /path/to/mutex/data/patientlist.plst
 * Set GENELIST1 to /path/to/mutex/data/COSMICGenes.txt
 
