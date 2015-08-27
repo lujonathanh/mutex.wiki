@@ -7,29 +7,29 @@ Welcome to the mutex wiki!
 # Preprocessing Workflow:
 ## Convert maf files into mutation matrices
 Preprocessed mutation data is under data, in the preprocessed folder.
-1. MAFFILE=$MUTEXFOLDER/data/preprocessed/ACCBroadMAF.txt
-2. OUTPUTFILE=$MUTEXFOLDER/data/SampleMatrix.m2
-3. cd $MUTEXFOLDER/preprocessing
-4. python maf2matrix.py -i $MAFFILE -o $OUTPUTFILE
+    export MAFFILE=$MUTEXFOLDER/data/preprocessed/ACCBroadMAF.txt
+    export OUTPUTFILE=$MUTEXFOLDER/data/SampleMatrix.m2
+    cd $MUTEXFOLDER/preprocessing
+    python maf2matrix.py -i $MAFFILE -o $OUTPUTFILE
 This will create "SampleMatrix.m2" in the data section.
 
 To append "loss" to each gene, run:
-5. python maf2matrix.py -i $MAFFILE -o $OUTPUTFILE -al 1
+    python maf2matrix.py -i $MAFFILE -o $OUTPUTFILE -al 1
 
 ## Convert GISTIC files into mutation matrices
-1. GISTICFILE=$MUTEXFOLDER/data/preprocessed/ACCGISTIC.txt
-2. OUTPUTGAINLOSSFILE=$MUTEXFOLDER/data/SampleMatrix-gl.m2
-3. cd $MUTEXFOLDER/preprocessing
-4. python cna2matrix.py -i $GISTICFILE -o $OUTPUTGAINLOSSFILE -gl 1
+    GISTICFILE=$MUTEXFOLDER/data/preprocessed/ACCGISTIC.txt
+    OUTPUTGAINLOSSFILE=$MUTEXFOLDER/data/SampleMatrix-gl.m2
+    cd $MUTEXFOLDER/preprocessing
+    python cna2matrix.py -i $GISTICFILE -o $OUTPUTGAINLOSSFILE -gl 1
 This will append "gain" to genes that were gained and "loss" to genes that were lost.
-5. SampleMatrix-gl.m2 should now appear in the data folder.
+SampleMatrix-gl.m2 should now appear in the data folder.
 
 ## Combine matrices
-1. MATRIXA=$MUTEXFOLDER/data/ACC_broad-som.m2
-2. MATRIXB=$MUTEXFOLDER/data/ACC_broad-cna-gl.m2
-3. COMBINEDMATRIX=$MUTEXFOLDER/data/ACC_broad-som-cna-gl.m2
-3. cd $MUTEXFOLDER/preprocessing
-4. python matrixreader.py -i $MATRIXA $MATRIXB -o $COMBINEDMATRIX
+    MATRIXA=$MUTEXFOLDER/data/ACC_broad-som.m2
+    MATRIXB=$MUTEXFOLDER/data/ACC_broad-cna-gl.m2
+    COMBINEDMATRIX=$MUTEXFOLDER/data/ACC_broad-som-cna-gl.m2
+    cd $MUTEXFOLDER/preprocessing
+    python matrixreader.py -i $MATRIXA $MATRIXB -o $COMBINEDMATRIX
 
 
 
@@ -49,7 +49,8 @@ This will append "gain" to genes that were gained and "loss" to genes that were 
 # Postprocessing Workflow:
 
 
-## Combine outputs from different files. This will take the p-values for each pair from each of the files and list them out. It will also annotate which pairs are unique to each file.
+## Combine output pairs and triplets from different files. 
+This will take the p-values for each pair from each of the files and list them out. It will also annotate which pairs are unique to each file.
 1. export FILE1=$MUTEXFOLDER/output/comet-run-Mpairs.tsv
 2. export FILE2=$MUTEXFOLDER/output/mutex-run-Mpairs.tsv
 3. export COMBINEDFILE=$MUTEXFOLDER/output/mutex-comet-combined-Mpairs.tsv
@@ -61,7 +62,7 @@ These are optional shorter nicknames to use to annotate which p-values are from 
 4. python edgeannotator.py -i $FILE1 $FILE2 -o $COMBINEDFILE -gcn $GENECOLUMNNAMES -n $FILENICKNAMES
 5. The combined file and unique pairs to each file should be written to the output directory.
 
-## Limit pairs by a certain column
+## Filter pairs by a certain column
 1. export FILE=$MUTEXFOLDER/output/mutex-run-Mpairs.tsv
 2. export PVALUETHRESH=0.01
 3. export COLUMN=Probability
