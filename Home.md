@@ -73,3 +73,18 @@ The combined file and unique pairs to each file should be written to the output 
     cd $MUTEXFOLDER/postprocessing
     python limitedges.py -i $FILE -t $PVALUETHRESH -gcn $GENECOLUMNNAMES -o $LIMITEDFILE
 comet-run-Mpairs-limited.tsv should now contain only pairs with a probability less than 0.01.
+
+
+
+# Segmenting CopyNumberWorkflow (unfinished)
+
+## Preliminary Segmentation
+    GISTICFILE=$MUTEXFOLDER/data/preprocessed/ACCGISTIC.txt
+    OUTPUTGAINLOSSFILE=$MUTEXFOLDER/data/SampleMatrix-gl.m2
+    cd $MUTEXFOLDER/preprocessing
+    python cna2matrix.py -i $GISTICFILE -o $OUTPUTGAINLOSSFILE -gl 1
+This will append "gain" to genes that were gained and "loss" to genes that were lost.
+SampleMatrix-gl.m2 should now appear in the data folder.
+
+## Co-occurrence Segmentation
+1. Set OLDMATRIX to 
